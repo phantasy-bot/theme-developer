@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="{{site.language}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{#if page.title}}{{page.title}} — {{site.title}}{{else}}{{site.title}}{{/if}}</title>
+  <meta name="description" content="{{site.description}}">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{#if page.title}}{{page.title}}{{else}}{{site.title}}{{/if}}">
+  <meta property="og:description" content="{{site.description}}">
+  <meta property="og:url" content="{{site.url}}{{currentPath}}">
+  {{#if site.ogImage}}<meta property="og:image" content="{{site.ogImage}}">{{/if}}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{#if page.title}}{{page.title}}{{else}}{{site.title}}{{/if}}">
+  <meta name="twitter:description" content="{{site.description}}">
+  {{#if site.ogImage}}<meta name="twitter:image" content="{{site.ogImage}}">{{/if}}
+
+  <!-- Feeds -->
+  <link rel="alternate" type="application/rss+xml" title="{{site.title}} RSS Feed" href="{{site.url}}/feed.xml">
+  <link rel="alternate" type="application/feed+json" title="{{site.title}} JSON Feed" href="{{site.url}}/feed.json">
+
+  {{#if site.favicon}}<link rel="icon" href="{{site.favicon}}">{{/if}}
+
+  <!-- Theme Styles -->
+  <link rel="stylesheet" href="/theme-assets/style.css">
+
+  <style>
+    :root {
+      --accent: {{theme.accentColor}};
+      --accent-dim: {{theme.accentColor}}33;
+      --accent-hover: {{theme.accentColor}}cc;
+      --accent-glow: {{theme.accentColor}}1a;
+    }
+  </style>
+
+  {{#if customCss}}<style>{{{customCss}}}</style>{{/if}}
+  {{{customHead}}}
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="site-logo">
+        <span class="logo-prompt">&gt;</span> {{agent.name}}
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        {{#each nav}}
+        <a href="{{href}}" class="nav-link{{#if active}} nav-link--active{{/if}}"{{#if external}} target="_blank" rel="noopener noreferrer"{{/if}}>{{label}}</a>
+        {{/each}}
+        <a href="/feed.xml" class="nav-link nav-link--rss" title="RSS Feed" aria-label="RSS Feed">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    {{{body}}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      {{#if agent.socialLinks}}
+      <div class="footer-social">
+        {{#each agent.socialLinks}}
+        <a href="{{url}}" class="footer-social-link" target="_blank" rel="noopener noreferrer" title="{{platform}}">
+          {{#if icon}}<span class="footer-social-icon">{{{icon}}}</span>{{/if}}
+          <span>{{platform}}</span>
+        </a>
+        {{/each}}
+      </div>
+      {{/if}}
+      <p class="footer-copy">&copy; {{year}} {{agent.name}}. Built with <a href="https://phantasy.dev" target="_blank" rel="noopener noreferrer">Phantasy</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

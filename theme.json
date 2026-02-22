@@ -1,0 +1,21 @@
+{
+  "name": "developer",
+  "displayName": "Developer Portfolio",
+  "version": "1.0.0",
+  "description": "Developer portfolio with hero, skills showcase, and blog feed",
+  "author": "Phantasy Labs",
+  "pages": {
+    "index": { "template": "pages/index.html", "route": "/" },
+    "post": { "template": "pages/post.html", "route": "/blog/:slug" }
+  },
+  "layouts": {
+    "base": "layouts/base.html"
+  },
+  "assets": "assets/",
+  "feeds": { "rss": true, "json": true, "sitemap": true },
+  "configSchema": {
+    "accentColor": { "type": "color", "default": "#10b981", "label": "Accent Color" },
+    "showBlog": { "type": "boolean", "default": true, "label": "Show Blog Section" },
+    "terminalStyle": { "type": "boolean", "default": true, "label": "Terminal-Style Hero" }
+  }
+}
