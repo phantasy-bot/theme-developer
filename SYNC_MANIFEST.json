@@ -2,5 +2,5 @@
   "slug": "theme-developer",
   "kind": "theme",
   "repoUrl": "https://github.com/phantasy-bot/theme-developer",
-  "phase": "scaffold-only"
+  "phase": "source-extracted"
 }
