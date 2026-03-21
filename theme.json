@@ -1,21 +1,26 @@
 {
   "name": "developer",
-  "displayName": "Developer Portfolio",
-  "version": "1.0.0",
-  "description": "Developer portfolio with hero, skills showcase, and blog feed",
+  "displayName": "Developer",
+  "version": "2.0.1",
+  "description": "Developer portfolio theme for technical identity, projects, changelogs, and docs-oriented publishing.",
   "author": "Phantasy Labs",
+  "workspace": "site",
+  "extensionKind": "presentation",
   "pages": {
-    "index": { "template": "pages/index.html", "route": "/" },
-    "post": { "template": "pages/post.html", "route": "/blog/:slug" }
+    "index": {
+      "template": "pages/index.html",
+      "route": "/"
+    }
   },
   "layouts": {
     "base": "layouts/base.html"
   },
-  "assets": "assets/",
-  "feeds": { "rss": true, "json": true, "sitemap": true },
+  "assets": "assets",
   "configSchema": {
-    "accentColor": { "type": "color", "default": "#10b981", "label": "Accent Color" },
-    "showBlog": { "type": "boolean", "default": true, "label": "Show Blog Section" },
-    "terminalStyle": { "type": "boolean", "default": true, "label": "Terminal-Style Hero" }
+    "accentColor": {
+      "type": "color",
+      "default": "#7c3aed",
+      "label": "Accent Color"
+    }
   }
 }

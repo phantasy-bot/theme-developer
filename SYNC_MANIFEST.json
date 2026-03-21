@@ -1,0 +1,7 @@
+{
+  "slug": "theme-developer",
+  "kind": "theme",
+  "repoUrl": "https://github.com/phantasy-bot/theme-developer",
+  "phase": "source-extracted",
+  "packageName": "@phantasy/theme-developer"
+}
